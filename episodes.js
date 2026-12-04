@@ -14,6 +14,65 @@ window.AIA_SHOW = {
 window.AIA_EPISODES = [
   
 {
+  n: 26,
+  name: 'Dan Kuramoto',
+  title: 'Dan Kuramoto and the Ideas That Shaped Hiroshima’s Music',
+  role: 'Musician, composer and co-founder of Hiroshima',
+  date: '2026-12-04',
+  mins: 44,
+  tags: ['music'],
+
+  blurb: 'Hiroshima co-founder Dan Kuramoto explores the cultural influences, musical experimentation and social consciousness behind the band’s distinctive sound and five decades of breaking musical boundaries.',
+
+  description: `For more than five decades, Hiroshima has brought together jazz, pop, rock, salsa and traditional Japanese instrumentation to create a distinctive musical sound.
+
+In the final episode of our Los Angeles series, we speak with Hiroshima’s co-founder, principal composer and producer Dan Kuramoto about the ideas and experiences that shaped his music.
+
+Raised in the multicultural neighborhood of Boyle Heights in East Los Angeles, Dan became the first chair of the Asian American Studies Program at Cal State Long Beach before leaving academia to pursue his artistic ambitions.
+
+In 1974, he founded Hiroshima with koto virtuoso June Okida Kuramoto. The band went on to release 22 studio albums, sell millions of records worldwide and tour with musicians including Miles Davis and Japanese jazz-fusion group T-Square.
+
+Central to Dan’s artistic journey is his commitment to cultural diversity, community and social equality. His work explores how music can bring different cultural traditions together and contribute to a broader understanding of the Asian American experience.
+
+Special thanks to John Oshima. Our gratitude to our sponsor JEXSYS.`,
+
+  links: [
+    {
+      label: 'Hiroshima official website',
+      url: 'https://www.hiroshimamusic.com'
+    },
+    {
+      label: 'June Kuramoto: NEA National Heritage Fellowship Tribute Video',
+      url: 'https://www.youtube.com/watch?v=Kv-RjsQTZP0'
+    },
+    {
+      label: 'Hiroshima recipes',
+      url: 'https://www.hiroshimamusic.com/content/recipe/recipe.html'
+    }
+  ],
+
+  kw: 'Dan Kuramoto June Okida Kuramoto Hiroshima Japanese American Asian American music jazz fusion koto shakuhachi saxophone flute Boyle Heights Los Angeles Asian American Studies Miles Davis T-Square cultural heritage musical experimentation social consciousness activism community diversity',
+
+  themes: [
+    'the cultural and musical influences behind Hiroshima',
+    'developing a distinctive musical language',
+    'the relationship between culture and ethnicity',
+    'social consciousness in music',
+    'the Asian American experience',
+    'building communities through music'
+  ],
+
+  goodFor: 'Musicians, composers, jazz enthusiasts and anyone interested in Asian American cultural history, musical experimentation and the relationship between art and society.',
+
+  moments: [],
+
+  yt: 'https://www.youtube.com/watch?v=dZ7f8zqS_fE',
+  ap: 'https://podcasts.apple.com/us/podcast/asians-in-art/id1848559972?i=1000805689656',
+  sp: 'https://open.spotify.com/episode/0GmpT6z84lr498QU0G7euP'
+},
+
+  
+{
   n: 25,
   name: 'Kit Fan',
   title: 'Kit Fan: Food Is an Expression of What Goes Unsaid',
