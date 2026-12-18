@@ -14,6 +14,66 @@ window.AIA_SHOW = {
 window.AIA_EPISODES = [
   
 {
+  n: 27,
+  name: 'Emily Yuen',
+  title: 'Executive Chef Emily Yuen Will Not Be Bound by Convention',
+  role: 'Executive Chef of Yingtao',
+  date: '2026-12-18',
+  mins: 26,
+  tags: ['food'],
+
+  blurb: 'Michelin-starred restaurant executive chef Emily Yuen discusses reimagining Chinese cuisine, breaking conventions in professional kitchens and the personal experiences that shape her culinary journey.',
+
+  description: `Food occupies an important place on the dining table in many Asian cultures, symbolizing hopes for prosperity, good health, and happiness. And so we end Season 1 of Asians in Art with Emily Yuen, Executive Chef of New York City’s Michelin-starred contemporary Chinese restaurant, Yingtao.
+
+With roots tracing from China to Canada, Emily’s culinary spark ignited early—catching fresh crabs and prawns from the Vancouver ocean and barbecuing them with her family. When traditional high school failed to excite, she dove headfirst into culinary school and found her calling. Emily then spent over a decade mastering French haute cuisine in legendary Michelin-starred kitchens across the globe, including London’s iconic La Gavroche.
+
+Arriving in New York City, Emily made a bold pivot to Japanese cuisine at the acclaimed Michelin-starred kaiseki restaurant, Kajitsu. Her trajectory skyrocketed as she took the helm as Executive Chef at Bessou, followed by Head Chef at Brooklyn’s Japanese American hotspot, Lingo. Under her leadership, Lingo clinched a spot in the Michelin Guide and Emily was named 2025 James Beard Award semifinalist for Best Chef: New York State.
+
+Taking charge at Yingtao in February 2026, Emily channels her rich heritage and international experience into a delectable tasting menu. By reimagining Chinese cuisine through a modern lens, she proves that tradition and innovation can fuse seamlessly in fine dining.
+
+In this episode, Emily reveals her secrets to conquering a male-dominated industry, explains why representation for women of color is non-negotiable in professional kitchens, and shares how her daughter fuels her relentless, uncompromising pursuit of excellence.
+
+Our gratitude to our sponsor JEXSYS.
+Special thanks to Yingtao for allowing us to film on location at the restaurant.`,
+
+  links: [
+    {
+      label: 'Yingtao official website',
+      url: 'https://www.yingtaonyc.com/'
+    },
+    {
+      label: 'Emily Yuen on Instagram',
+      url: 'https://www.instagram.com/chefemilyyuen/'
+    },
+    {
+      label: 'Bon Appétit: A Day at NYC’s Only Michelin-Star Chinese Restaurant',
+      url: 'https://www.bonappetit.com/video/watch/on-the-line-a-day-at-nycs-only-michelin-star-chinese-restaurant'
+    }
+  ],
+
+  kw: 'Emily Yuen Yingtao Chinese Canadian chef contemporary Chinese cuisine fine dining culinary arts Michelin star James Beard Award La Gavroche Kajitsu Bessou Lingo Vancouver New York Asian cuisine French haute cuisine Japanese cuisine women chefs representation motherhood culinary innovation',
+
+  themes: [
+    'reimagining Chinese cuisine through contemporary fine dining',
+    'breaking culinary conventions',
+    'the influence of French and Japanese culinary traditions',
+    'women of color in professional kitchens',
+    'overcoming barriers in a male-dominated industry',
+    'motherhood and artistic ambition'
+  ],
+
+  goodFor: 'Chefs, aspiring culinary professionals, food enthusiasts and anyone interested in the evolution of Chinese cuisine, cultural identity and representation in the culinary arts.',
+
+  moments: [],
+
+  yt: 'https://www.youtube.com/watch?v=F9gxnT0w8l4',
+  ap: 'https://podcasts.apple.com/us/podcast/executive-chef-emily-yuen-will-not-be-bound-by-convention/id1848559972?i=1000808258853',
+  sp: 'https://open.spotify.com/episode/3iRjZXpaOSLmJPON98NHlj'
+},
+
+  
+{
   n: 26,
   name: 'Dan Kuramoto',
   title: 'Dan Kuramoto and the Ideas That Shaped Hiroshima’s Music',
