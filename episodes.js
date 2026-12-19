@@ -14,10 +14,11 @@ window.AIA_SHOW = {
 // Controlled vocabulary for the editorial taxonomy.
 // This metadata is independent of the existing display tags and freeform themes.
 // For numbered episodes, use taxonomy IDs below, not new spellings of the labels.
-// Limits: discipline 1–2; geography 1–3; era 1–2; theme 2–4.
+// Limits: discipline 1–2; geography 1–3; era 1–4; theme 2–4.
 // Geography describes a documented connection in the interview, not inferred ethnicity.
 // Era describes the work, historical subject or career discussed, not the release date.
-// Use cross-generational for substantial artistic histories or intergenerational connections.
+// Select every documented chronological period discussed; use Mentorship & Lineage
+// or the detailed themes for intergenerational relationships.
 // The existing tags and themes fields continue to serve the current site.
 // Bonus episodes are outside the scope of this taxonomy.
 window.AIA_TAXONOMY = {
@@ -44,11 +45,10 @@ window.AIA_TAXONOMY = {
     'east-africa': 'East Africa'
   },
   era: {
+    'pre-1970': 'Before 1970',
     '1970s-1980s': '1970s–1980s',
     '1990s-2000s': '1990s–2000s',
-    '2010s-present': '2010s–Present',
-    '1970s-present' : '1970s-present', 
-    'cross-generational': 'Cross-Generational'
+    '2010s-present': '2010s–Present'
   },
   theme: {
     'identity-diaspora': 'Identity & Diaspora',
@@ -140,7 +140,7 @@ Special thanks to Yingtao for allowing us to film on location at the restaurant.
   taxonomy: {
     discipline: ['music'],
     geography: ['japan', 'united-states'],
-    era: ['1970s-present', 'cross-generational'],
+    era: ['1970s-1980s', '1990s-2000s', '2010s-present'],
     theme: ['identity-diaspora', 'creative-process', 'social-consciousness', 'craft-mastery']
   },
 
@@ -313,7 +313,7 @@ Filmed at @apparitionlab UK`,
     taxonomy: {
       discipline: ['screen', 'stage'],
       geography: ['united-states', 'china'],
-      era: ['1970s-1980s', 'cross-generational'],
+      era: ['1970s-1980s', '1990s-2000s', '2010s-present'],
       theme: ['mentorship-lineage', 'craft-mastery', 'creative-process']
     },
     blurb: 'After more than 40 years in film, television and theater, Kelvin Han Yee talks about the setback that nearly ended his acting career, the mentor who helped him return, and playing General Gao opposite Steve Carell in Netflix\'s Space Force.',
@@ -345,7 +345,7 @@ But the road there wasn’t a straight line. In this episode, Kelvin opens up ab
     taxonomy: {
       discipline: ['music'],
       geography: ['united-states', 'japan'],
-      era: ['2010s-present', 'cross-generational'],
+      era: ['2010s-present'],
       theme: ['identity-diaspora', 'creative-process', 'social-consciousness', 'mentorship-lineage']
     },
     blurb: 'Judith Hill grew up in a musical household and went on to work with Prince and Michael Jackson. She talks about confronting online harassment through her album Letters from a Black Widow, and the demands of life as a touring musician.',
@@ -423,7 +423,7 @@ Jason Chu 小时候并没怎么想过自己作为亚裔美国人的身份，这�
     taxonomy: {
       discipline: ['music'],
       geography: ['japan', 'united-states'],
-      era: ['1970s-1980s', '1990s-2000s', '2010s-present', 'cross-generational'],
+      era: ['1970s-1980s', '1990s-2000s', '2010s-present'],
       theme: ['creative-process', 'craft-mastery', 'social-consciousness']
     },
     blurb: 'Keiko Matsui never intended to become a professional musician. Four decades and 30 albums later, the pianist looks back on her career, the demands of touring, and why a rice cooker was essential during her early years on the road.',
@@ -673,7 +673,7 @@ In this conversation, we get into her beginnings, what it meant to find her voic
     taxonomy: {
       discipline: ['screen', 'music'],
       geography: ['united-states', 'hong-kong', 'japan'],
-      era: ['2010s-present', 'cross-generational'],
+      era: ['1970s-1980s', '2010s-present'],
       theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'mentorship-lineage']
     },
     blurb: 'Perry Yung opens the conversation by playing the shakuhachi. The Oakland-born actor reflects on Bruce Lee\'s influence, working with Steven Soderbergh on The Knick, and a memorable moment on the set of Netflix\'s 3 Body Problem.',
@@ -1024,7 +1024,7 @@ She is known for her black-and-white photographs of Hong Kong and documentary pr
     taxonomy: {
       discipline: ['literature', 'food'],
       geography: ['japan', 'united-states'],
-      era: ['2010s-present', 'cross-generational'],
+      era: ['pre-1970', '2010s-present'],
       theme: ['identity-diaspora', 'migration-memory', 'social-consciousness', 'craft-mastery']
     },
     blurb: 'Why are women at the forefront of efforts to change the way food is grown and sold? James Beard Award-winning writer Nancy Matsumoto discusses her book Reaping What She Sows, Japanese American family history and her long-standing fascination with food.',
@@ -1057,7 +1057,7 @@ We talk with Nancy about her latest book, her craft, and how food has been front
     taxonomy: {
       discipline: ['music'],
       geography: ['japan', 'united-states'],
-      era: ['1990s-2000s', 'cross-generational'],
+      era: ['1990s-2000s', '2010s-present'],
       theme: ['creative-process', 'craft-mastery', 'mentorship-lineage']
     },
     blurb: 'Mariko Anraku has played harp with the Metropolitan Opera Orchestra since 1995. She reflects on the teachers who shaped her musical life and the collaborations that have taken her beyond the standard classical repertoire, including Kevin Lau\'s ballet score for Kimiko\'s Pearl.',
@@ -1090,7 +1090,7 @@ She recently sat down with Asians in Art for a heartfelt conversation about her 
     taxonomy: {
       discipline: ['screen'],
       geography: ['hong-kong', 'uk', 'china'],
-      era: ['1970s-present', 'cross-generational'],
+      era: ['1970s-1980s', '1990s-2000s', '2010s-present'],
       theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'migration-memory']
     },
     blurb: 'Asians in Art kicks off with British-Chinese film director Po Chih Leong, a pioneer who charted his own filmmaking path and whose films helped reshape Hong Kong\'s cinematic landscape. Karuna, Szewah and Po Chih discuss his films, the diaspora experience and his biggest creative influence.',
