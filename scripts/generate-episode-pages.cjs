@@ -20,6 +20,55 @@ const ALL = [...LISTEN, ...FOLLOW];
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'episodes.js'), 'utf8'), context, { filename: 'episodes.js', timeout: 1000 });
 const SHOW = context.window.AIA_SHOW || {};
+const TAXONOMY = context.window.AIA_TAXONOMY;
+// Date bands describe the periods covered in an interview, not exact career dates.
+// Schema.org accepts text for broad or open-start periods and ISO 8601 intervals.
+const ERA_COVERAGE = {
+  'pre-1970': 'Before 1970',
+  '1970s-1980s': '1970/1989',
+  '1990s-2000s': '1990/2009',
+  '2010s-present': '2010/..'
+};
+const FACET_LIMITS = {
+  discipline: [1, 2],
+  geography: [1, 3],
+  era: [1, 4],
+  theme: [2, 4]
+};
+
+// Validate editorial metadata before generating any files. The exception identifies
+// the episode and facet so a typo or a missing new-episode classification is easy to fix.
+function taxonomyLabels(e) {
+  const error = message => { throw new Error('Episode ' + e.n + ' taxonomy: ' + message); };
+  const labels = {};
+  if (!TAXONOMY || !e.taxonomy || typeof e.taxonomy !== 'object' || Array.isArray(e.taxonomy)) {
+    error('missing controlled vocabulary or classification');
+  }
+  for (const key of Object.keys(e.taxonomy)) {
+    if (!Object.hasOwn(FACET_LIMITS, key)) error('unknown facet ' + key);
+  }
+  for (const [facet, [min, max]] of Object.entries(FACET_LIMITS)) {
+    const terms = e.taxonomy[facet];
+    const dictionary = TAXONOMY[facet];
+    if (!Array.isArray(terms) || terms.length < min || terms.length > max) {
+      error(facet + ' requires ' + min + '–' + max + ' values');
+    }
+    if (new Set(terms).size !== terms.length) error(facet + ' contains duplicate values');
+    if (!dictionary || typeof dictionary !== 'object') error('missing dictionary for ' + facet);
+    labels[facet] = terms.map(term => {
+      if (typeof term !== 'string' || !Object.hasOwn(dictionary, term) ||
+          typeof dictionary[term] !== 'string' || !dictionary[term].trim()) {
+        error('unknown ' + facet + ' term: ' + term);
+      }
+      if (facet === 'era' && !Object.hasOwn(ERA_COVERAGE, term)) {
+        error('missing temporalCoverage mapping for ' + term);
+      }
+      return dictionary[term];
+    });
+  }
+  return labels;
+}
+
 const raw = context.window.AIA_EPISODES;
 if (!Array.isArray(raw) || !raw.length) throw new Error('No episodes found in episodes.js.');
 
@@ -50,6 +99,8 @@ const EPISODES = raw.filter(e => e.n != null).map(e => {
   return { ...e, id, label: 'EP ' + e.n, pageTitle: e.title || e.name, canonical: SITE + '/episodes/' + id + '/' };
 }).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 if (new Set(EPISODES.map(e => e.id)).size !== EPISODES.length) throw new Error('Duplicate episode IDs.');
+// Fail fast before writing any generated page. Bonus records are not included.
+const EPISODE_TAXONOMY = new Map(EPISODES.map(e => [e.id, taxonomyLabels(e)]));
 
 const icon = key => '<i class="' + CHANNELS[key].icon + '" aria-hidden="true"></i>';
 function channelButtons(src, keys = LISTEN, options = {}) {
@@ -185,7 +236,13 @@ function episodeSchema(e) {
   };
   data.episodeNumber = e.n;
   data.contributor = e.name.split(/\s+&\s+/).map(name => ({ '@type': 'Person', name }));
-  if ((e.tags || []).length) data.genre = e.tags.map(t => TAGS[t] || t);
+  const taxonomy = EPISODE_TAXONOMY.get(e.id);
+  data.genre = taxonomy.discipline;
+  // Geography is a diaspora/subject tag, not necessarily a filming location.
+  // Keep geography and broad editorial themes as keywords, and preserve the
+  // more specific, existing about topics below.
+  data.keywords = [...new Set([...taxonomy.geography, ...taxonomy.theme])];
+  data.temporalCoverage = e.taxonomy.era.map(term => ERA_COVERAGE[term]);
   if ((e.themes || []).length) data.about = e.themes.map(name => ({ '@type': 'Thing', name }));
   const platformLinks = LISTEN.map(k => url(e[k])).filter(Boolean);
   if (platformLinks.length) data.sameAs = platformLinks;
