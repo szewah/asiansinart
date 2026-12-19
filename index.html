@@ -17,6 +17,26 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/fontawesome.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PodcastSeries",
+  "@id": "https://asiansinart.com/#series",
+  "name": "Asians in Art",
+  "url": "https://asiansinart.com/",
+  "description": "Long-form interviews with Asian and Asian diaspora artists in their own words, hosted by Karuna Shinsho and Szewah Chin.",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Neon Cities Production",
+    "url": "https://asiansinart.com/"
+  },
+  "author": [
+    { "@type": "Person", "name": "Karuna Shinsho" },
+    { "@type": "Person", "name": "Szewah Chin" }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-head">
@@ -207,7 +227,7 @@
   const TAGS = { music: "Music", screen: "Film & TV", stage: "Theater & dance", visual: "Visual art", food: "Food" };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+  const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const fmtDate = (d) => { const [y, m, day] = String(d).split("-").map(Number); return y ? `${MONTHS[m - 1]} ${day}, ${y}` : ""; };
   const toSecs = (t) => String(t).split(":").map(Number).reduce((a, b) => a * 60 + b, 0);
