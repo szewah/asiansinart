@@ -1,0 +1,68 @@
+/* Standalone, crawlable episode pages. Inherit the original site design tokens. */
+.archive-page .card { text-decoration: none; }
+.archive-page .subscribe summary { list-style: none; }
+.archive-page .subscribe summary::-webkit-details-marker { display: none; }
+.archive-page .sub-panel { text-align: left; }
+.episode-wrap {
+  padding-block: clamp(28px, 5vw, 64px) clamp(48px, 7vw, 84px);
+}
+.episode-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--s-sm);
+  margin-bottom: clamp(22px, 4vw, 38px);
+}
+.episode-hero { display: grid; gap: clamp(24px, 4vw, 44px); align-items: start; }
+.episode-hero.has-video { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+.episode-intro { min-width: 0; max-width: 57em; display: grid; gap: 16px; }
+.episode-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--muted); font-size: var(--s-sm); font-variant-numeric: tabular-nums; }
+.episode-meta .epno { color: var(--accent); }
+.episode-intro h1, .archive-heading h1 {
+  font-size: clamp(2rem, 4.6vw, 3.45rem);
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.episode-guest { color: var(--muted); font-size: var(--s-sm); font-weight: 600; }
+.episode-lede { font-family: var(--f-read); font-size: 1.25rem; line-height: 1.5; max-width: 45em; color: var(--ink); }
+.episode-listen { display: grid; gap: 9px; margin-top: 6px; }
+.episode-listen h2 { font-size: var(--s-sm); font-weight: 650; }
+.episode-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.episode-media { min-width: 0; display: grid; gap: 9px; }
+.episode-player { aspect-ratio: 16 / 9; overflow: hidden; position: relative; border-radius: var(--radius); background: #15101f; border: 1px solid var(--line); }
+.episode-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.episode-video-fallback { justify-self: end; font-size: var(--s-xs); }
+.episode-content { border-top: 1px solid var(--line); padding-top: clamp(24px, 4vw, 44px); margin-top: clamp(28px, 5vw, 58px); display: grid; gap: clamp(28px, 5vw, 56px); grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+.episode-main, .episode-aside { display: grid; gap: 30px; min-width: 0; }
+.episode-section, .episode-aside-section { display: grid; gap: 14px; min-width: 0; }
+.episode-section h2 { font-size: var(--s-xl); font-weight: 740; letter-spacing: -.015em; }
+.episode-notes { max-width: 43em; overflow-wrap: anywhere; }
+.episode-notes p:first-child { font-size: inherit; line-height: inherit; }
+.episode-aside { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; gap: 24px; }
+.episode-aside:empty { display: none; }
+.episode-aside-section h2 { font-size: var(--s-lg); font-weight: 720; }
+.episode-aside-section p { font-family: var(--f-read); font-size: 1.125rem; line-height: 1.5; }
+.episode-section .links { overflow-wrap: anywhere; }
+.episode-next-prev { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; margin-top: clamp(32px, 5vw, 60px); }
+.episode-nav-link { display: grid; gap: 8px; color: var(--ink); text-decoration: none; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow-wrap: anywhere; }
+.episode-nav-link:hover { border-color: var(--accent); }
+.episode-nav-link .eyebrow { color: var(--accent); }
+.episode-nav-meta { font-size: var(--s-xs); color: var(--muted); }
+.episode-return { margin-top: 20px; }
+.archive-heading { display: grid; gap: 14px; margin-bottom: 24px; }
+.archive-index-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+[data-t="literature"] { --c: var(--accent); }
+@media (max-width: 860px) {
+  .episode-hero.has-video, .episode-content { grid-template-columns: minmax(0, 1fr); }
+  .episode-intro { max-width: 100%; }
+  .episode-media { max-width: 720px; width: 100%; }
+}
+@media (max-width: 560px) {
+  .episode-next-prev { grid-template-columns: minmax(0, 1fr); }
+  .episode-listen .btn { white-space: normal; }
+  .episode-aside { padding: 18px; }
+}

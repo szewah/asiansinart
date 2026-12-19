@@ -81,7 +81,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="episodesTitle">All episodes</h2>
-        <span class="count" id="count"></span>
+        <div class="episode-list-tools"><span class="count" id="count"></span><a class="btn" href="episodes/">Browse archive</a></div>
       </div>
       <div class="toolbar">
         <div class="search" role="search">
@@ -118,19 +118,19 @@
             <div class="review-head"><strong>So interesting</strong></div>
             <p>I'm glad Hong Kong cinema is being talked about again. They have some of the greatest filmmakers in the world.</p>
           </blockquote>
-          <figcaption>A listener, on <button type="button" class="quote-ep" data-open="ep-1">EP 1 · Po Chih Leong</button></figcaption>
+          <figcaption>A listener, on <a class="quote-ep" href="episodes/ep-1/">EP 1 · Po Chih Leong</a></figcaption>
         </figure>
         <figure class="quote">
           <blockquote><p>A fascinating acting tale by my wonderful Yee cousin. An awesome journey among the Hollywood galaxy. An inspirational role model for the next generation of Asian American actors, Kudos to you!</p></blockquote>
-          <figcaption>A listener, on <button type="button" class="quote-ep" data-open="ep-23">EP 23 · Kelvin Han Yee</button></figcaption>
+          <figcaption>A listener, on <a class="quote-ep" href="episodes/ep-23/">EP 23 · Kelvin Han Yee</a></figcaption>
         </figure>
         <figure class="quote">
           <blockquote><p>Thank you for the great, intimate and mindful interview with Ms Judith Hill. This was a very interesting and in depth interview. Very good questions!</p></blockquote>
-          <figcaption>A listener, on <button type="button" class="quote-ep" data-open="ep-22">EP 22 · Judith Hill</button></figcaption>
+          <figcaption>A listener, on <a class="quote-ep" href="episodes/ep-22/">EP 22 · Judith Hill</a></figcaption>
         </figure>
         <figure class="quote">
           <blockquote><p>Thank you for this interview. I searched for Cindy Cheung interviews and this was the first result, but it didn't disappoint! I loved to learn about her life and career. Very personal.</p></blockquote>
-          <figcaption>A listener, on <button type="button" class="quote-ep" data-open="ep-19">EP 19 · Cindy Cheung</button></figcaption>
+          <figcaption>A listener, on <a class="quote-ep" href="episodes/ep-19/">EP 19 · Cindy Cheung</a></figcaption>
         </figure>
       </div>
     </div>
@@ -229,7 +229,7 @@
 (function () {
   "use strict";
   const SHOW = window.AIA_SHOW || {};
-  const TAGS = { music: "Music", screen: "Film & TV", stage: "Theater & dance", visual: "Visual art", food: "Food" };
+  const TAGS = { music: "Music", screen: "Film & TV", stage: "Theater & dance", visual: "Visual art", food: "Food", literature: "Literature" };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
@@ -298,7 +298,7 @@
       <h2>${esc(latest.displayTitle)}</h2>
       <p>${esc(latest.blurb)}</p>
       <span class="meta">${esc(latest.name)} · ${fmtDate(latest.date)} · ${esc(latest.mins)} min</span>
-      <div class="btn-row">${listenButtons(latest, { verbs: false, primaryFirst: true })}<button class="btn" type="button" data-open="${latest.id}">Episode notes</button></div>`;
+      <div class="btn-row">${listenButtons(latest, { verbs: false, primaryFirst: true })}<a class="btn" href="episodes/${esc(latest.id)}/">Episode notes</a></div>`;
   }
 
   // ---------- episode browser ----------
@@ -327,13 +327,14 @@
   function cardHTML(e, terms) {
     const tags = (e.tags || []).map((t) => `<span class="tag" data-t="${esc(t)}">${esc(TAGS[t] || t)}</span>`).join("");
     const bonus = e.n == null ? '<span class="tag bonus">Bonus</span>' : "";
-    return `<button type="button" class="card" data-open="${e.id}"${(e.tags || [])[0] ? ` data-t="${esc(e.tags[0])}"` : ""}>
+    const opening = e.n == null ? `<button type="button" class="card" data-open="${esc(e.id)}"` : `<a class="card" href="episodes/${esc(e.id)}/"`;
+    return `${opening}${(e.tags || [])[0] ? ` data-t="${esc(e.tags[0])}"` : ""}>
       <div class="card-top"><span class="epno">${esc(e.label)}</span><span>${fmtDate(e.date)} · ${esc(e.mins)} min</span></div>
       <h3>${highlight(e.name, terms)}</h3>
       <p class="role">${highlight(e.role, terms)}</p>
       <p class="blurb">${highlight(e.blurb, terms)}</p>
       <div class="card-foot">${bonus}${tags}</div>
-    </button>`;
+    ${e.n == null ? "</button>" : "</a>"}`;
   }
 
   function render() {
@@ -388,7 +389,7 @@
         <p class="role">${esc(e.role)}</p>
         ${e.title ? `<p class="ep-title">${esc(e.title)}</p>` : ""}
       </div>
-      <div class="btn-row">${listenButtons(e, { verbs: true, primaryFirst: true })}</div>
+      <div class="btn-row">${listenButtons(e, { verbs: true, primaryFirst: true })}${e.n != null ? `<a class="btn" href="episodes/${esc(e.id)}/">Full episode page</a>` : ""}</div>
       ${(e.themes || []).length ? `<div><h4>In this episode</h4><ul class="themes">${e.themes.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
       ${e.goodFor ? `<div><h4>Good for</h4><p>${esc(e.goodFor)}</p></div>` : ""}
       <div><h4>Episode notes</h4><div class="desc">${descHTML(e.description || e.blurb)}</div></div>

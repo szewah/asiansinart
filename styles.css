@@ -404,3 +404,8 @@ dialog::backdrop { background: rgba(14, 9, 36, .55); backdrop-filter: blur(2px);
     line-height: 1.15;
   }
 }
+
+/* Linked episode cards and the permanent archive directory. */
+a.card { text-decoration: none; }
+.episode-list-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+[data-t="literature"] { --c: var(--accent); }
