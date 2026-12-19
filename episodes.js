@@ -47,6 +47,7 @@ window.AIA_TAXONOMY = {
     '1970s-1980s': '1970s–1980s',
     '1990s-2000s': '1990s–2000s',
     '2010s-present': '2010s–Present',
+    '1970s-present' : '1970s-present', 
     'cross-generational': 'Cross-Generational'
   },
   theme: {
