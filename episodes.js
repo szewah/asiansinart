@@ -140,7 +140,7 @@ Special thanks to Yingtao for allowing us to film on location at the restaurant.
   taxonomy: {
     discipline: ['music'],
     geography: ['japan', 'united-states'],
-    era: ['1970s-1980s', 'cross-generational'],
+    era: ['1970s-present', 'cross-generational'],
     theme: ['identity-diaspora', 'creative-process', 'social-consciousness', 'craft-mastery']
   },
 
@@ -1090,7 +1090,7 @@ She recently sat down with Asians in Art for a heartfelt conversation about her 
     taxonomy: {
       discipline: ['screen'],
       geography: ['hong-kong', 'uk', 'china'],
-      era: ['1970s-1980s', 'cross-generational'],
+      era: ['1970s-present', 'cross-generational'],
       theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'migration-memory']
     },
     blurb: 'Asians in Art kicks off with British-Chinese film director Po Chih Leong, a pioneer who charted his own filmmaking path and whose films helped reshape Hong Kong\'s cinematic landscape. Karuna, Szewah and Po Chih discuss his films, the diaspora experience and his biggest creative influence.',
