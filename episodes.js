@@ -423,7 +423,7 @@ Jason Chu 小时候并没怎么想过自己作为亚裔美国人的身份，这�
     taxonomy: {
       discipline: ['music'],
       geography: ['japan', 'united-states'],
-      era: ['1970s-1980s', '1990s-2000s', '2010s-present, 'cross-generational'],
+      era: ['1970s-1980s', '1990s-2000s', '2010s-present', 'cross-generational'],
       theme: ['creative-process', 'craft-mastery', 'social-consciousness']
     },
     blurb: 'Keiko Matsui never intended to become a professional musician. Four decades and 30 albums later, the pianist looks back on her career, the demands of touring, and why a rice cooker was essential during her early years on the road.',
