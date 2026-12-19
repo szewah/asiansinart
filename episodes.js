@@ -11,6 +11,56 @@ window.AIA_SHOW = {
   ig: 'https://www.instagram.com/aiashow'
 };
 
+// Controlled vocabulary for the editorial taxonomy.
+// This metadata is independent of the existing display tags and freeform themes.
+// For numbered episodes, use taxonomy IDs below, not new spellings of the labels.
+// Limits: discipline 1–2; geography 1–3; era 1–2; theme 2–4.
+// Geography describes a documented connection in the interview, not inferred ethnicity.
+// Era describes the work, historical subject or career discussed, not the release date.
+// Use cross-generational for substantial artistic histories or intergenerational connections.
+// The existing tags and themes fields continue to serve the current site.
+// Bonus episodes are outside the scope of this taxonomy.
+window.AIA_TAXONOMY = {
+  discipline: {
+    'screen': 'Film & TV',
+    'music': 'Music',
+    'stage': 'Theater & Dance',
+    'visual': 'Visual Art',
+    'literature': 'Literature',
+    'food': 'Food',
+    'architecture-design': 'Architecture & Design'
+  },
+  geography: {
+    'hong-kong': 'Hong Kong',
+    'japan': 'Japan',
+    'korea': 'Korea',
+    'china': 'China',
+    'taiwan': 'Taiwan',
+    'southeast-asia': 'Southeast Asia',
+    'south-asia': 'South Asia',
+    'uk': 'UK',
+    'united-states': 'United States',
+    'canada': 'Canada',
+    'east-africa': 'East Africa'
+  },
+  era: {
+    '1970s-1980s': '1970s–1980s',
+    '1990s-2000s': '1990s–2000s',
+    '2010s-present': '2010s–Present',
+    '1970s-present' : '1970s-present', 
+    'cross-generational': 'Cross-Generational'
+  },
+  theme: {
+    'identity-diaspora': 'Identity & Diaspora',
+    'creative-process': 'Creative Process',
+    'social-consciousness': 'Social Consciousness',
+    'migration-memory': 'Migration & Memory',
+    'craft-mastery': 'Craft & Mastery',
+    'ai-future-of-art': 'AI & Future of Art',
+    'mentorship-lineage': 'Mentorship & Lineage'
+  }
+};
+
 window.AIA_EPISODES = [
   
 {
@@ -21,6 +71,12 @@ window.AIA_EPISODES = [
   date: '2026-12-18',
   mins: 26,
   tags: ['food'],
+  taxonomy: {
+    discipline: ['food'],
+    geography: ['china', 'canada', 'united-states'],
+    era: ['2010s-present'],
+    theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'social-consciousness']
+  },
 
   blurb: 'Michelin-starred restaurant executive chef Emily Yuen discusses reimagining Chinese cuisine, breaking conventions in professional kitchens and the personal experiences that shape her culinary journey.',
 
@@ -81,6 +137,12 @@ Special thanks to Yingtao for allowing us to film on location at the restaurant.
   date: '2026-12-04',
   mins: 44,
   tags: ['music'],
+  taxonomy: {
+    discipline: ['music'],
+    geography: ['japan', 'united-states'],
+    era: ['1970s-present', 'cross-generational'],
+    theme: ['identity-diaspora', 'creative-process', 'social-consciousness', 'craft-mastery']
+  },
 
   blurb: 'Hiroshima co-founder Dan Kuramoto explores the cultural influences, musical experimentation and social consciousness behind the band’s distinctive sound and five decades of breaking musical boundaries.',
 
@@ -140,6 +202,12 @@ Special thanks to John Oshima. Our gratitude to our sponsor JEXSYS.`,
   date: '2026-11-20',
   mins: 32,
   tags: ['literature', 'food'],
+  taxonomy: {
+    discipline: ['literature', 'food'],
+    geography: ['hong-kong', 'uk'],
+    era: ['2010s-present'],
+    theme: ['identity-diaspora', 'migration-memory', 'creative-process', 'ai-future-of-art']
+  },
 
   blurb: 'Award-winning novelist and poet Kit Fan discusses Goodbye Chinatown, the unspoken language of food, Hong Kong identity, AI and the courage to create.',
 
@@ -182,6 +250,12 @@ A regular contributor to The Guardian, Times Literary Supplement, and The Telegr
   date: '2026-11-06',
   mins: 27,
   tags: ['stage', 'screen'],
+  taxonomy: {
+    discipline: ['stage', 'screen'],
+    geography: ['korea', 'uk'],
+    era: ['1990s-2000s', '2010s-present'],
+    theme: ['identity-diaspora', 'migration-memory', 'social-consciousness', 'creative-process']
+  },
 
   blurb: 'British-Korean playwright and screenwriter Insook Chappell talks about her journey from dance and acting to writing for stage and screen. From her award-winning debut This Isn\'t Romance to Disney+\'s A Thousand Blows, she discusses finding her voice through a visit to South Korea and her interest in Angela Carter and Korean shamanism.',
 
@@ -236,6 +310,12 @@ Filmed at @apparitionlab UK`,
     date: '2026-10-23',
     mins: 28,
     tags: ['screen'],
+    taxonomy: {
+      discipline: ['screen', 'stage'],
+      geography: ['united-states', 'china'],
+      era: ['1970s-1980s', 'cross-generational'],
+      theme: ['mentorship-lineage', 'craft-mastery', 'creative-process']
+    },
     blurb: 'After more than 40 years in film, television and theater, Kelvin Han Yee talks about the setback that nearly ended his acting career, the mentor who helped him return, and playing General Gao opposite Steve Carell in Netflix\'s Space Force.',
     description: `Our next guest on Asians in Art, filmed in Los Angeles, is veteran dramatic and comedic actor Kelvin Han Yee. His latest feature, “The Only Living Pickpocket in New York,” co-starring John Turturro, is in theaters nationwide this month.
 
@@ -262,6 +342,12 @@ But the road there wasn’t a straight line. In this episode, Kelvin opens up ab
     date: '2026-10-09',
     mins: 33,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music'],
+      geography: ['united-states', 'japan'],
+      era: ['2010s-present', 'cross-generational'],
+      theme: ['identity-diaspora', 'creative-process', 'social-consciousness', 'mentorship-lineage']
+    },
     blurb: 'Judith Hill grew up in a musical household and went on to work with Prince and Michael Jackson. She talks about confronting online harassment through her album Letters from a Black Widow, and the demands of life as a touring musician.',
     description: `Judith Hill is a vocalist, composer, and multi-instrumentalist. She grew up in Los Angeles in a house full of music, the daughter of Japanese jazz pianist Michiko Hill and African American funk bassist Robert “Peewee” Hill, with legends like Sly Stone part of family life. Her parents remain a constant in her music, and today they play in her band.
 
@@ -295,6 +381,12 @@ We caught up with Judith in between tours to discuss:
     date: '2026-09-25',
     mins: 34,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music'],
+      geography: ['united-states', 'china'],
+      era: ['1990s-2000s', '2010s-present'],
+      theme: ['identity-diaspora', 'creative-process', 'social-consciousness', 'migration-memory']
+    },
     blurb: 'A summer in Beijing introduced Jason Chu to China\'s underground hip-hop scene. He talks about his faith, discovering his Asian American identity at university, and how he came to make videos about Asian American history and culture from his living-room couch.',
     description: `Jason Chu didn't grow up thinking much about being Asian American — that came later, in college. And then, during a study abroad summer in Beijing, a chance encounter with a local rapper pulled him into China's underground hip-hop scene. Those threads, his sense of identity and his love of hip-hop, as well as his faith, ended up shaping everything that came after.
 
@@ -328,6 +420,12 @@ Jason Chu 小时候并没怎么想过自己作为亚裔美国人的身份，这�
     date: '2026-09-10',
     mins: 32,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music'],
+      geography: ['japan', 'united-states'],
+      era: ['1970s-1980s', '1990s-2000s', '2010s-present, 'cross-generational'],
+      theme: ['creative-process', 'craft-mastery', 'social-consciousness']
+    },
     blurb: 'Keiko Matsui never intended to become a professional musician. Four decades and 30 albums later, the pianist looks back on her career, the demands of touring, and why a rice cooker was essential during her early years on the road.',
     description: `Our first guest on Asians in Art filmed in Los Angeles, California is internationally acclaimed pianist, composer, and humanitarian Keiko Matsui. Her music has been described as “passionate, emotive, and timeless anthems with rich harmonies and global rhythms.” Touring now for some four decades with a whopping 30 albums of original compositions under her belt, Keiko continues to draw devoted fans to her shows worldwide.
 
@@ -351,6 +449,12 @@ Check out Keiko’s episode to find out what inspires her prolific creativity, w
     date: '2026-08-28',
     mins: 41,
     tags: ['stage', 'screen'],
+    taxonomy: {
+      discipline: ['stage', 'screen'],
+      geography: ['united-states'],
+      era: ['1990s-2000s', '2010s-present'],
+      theme: ['creative-process', 'craft-mastery', 'social-consciousness', 'mentorship-lineage']
+    },
     blurb: 'Before becoming an actor, Cindy Cheung studied applied mathematics and was offered a job working on F-14 fighter jets. She talks about leaving acting, finding her way back to it, and discovering another creative outlet in painting.',
     description: `Award-winning actor Cindy Cheung’s path to the stage and screen was not a linear one. Raised in California, Cindy studied applied mathematics at university and was even offered a job as a systems engineer to build F-14 fighter jets. But a workshop at an Asian American theater group convinced her that acting was a possible career option. After studying at American Conservatory Theater in the late 90s, Cindy headed to New York City to further pursue her craft. But a year in, doubts about the industry and herself led her to walk away from it all.
 
@@ -386,6 +490,12 @@ The versatile actor spoke to Asians in Art about how she rediscovered her joy of
     date: '2026-08-14',
     mins: 14,
     tags: ['food'],
+    taxonomy: {
+      discipline: ['food'],
+      geography: ['united-states', 'southeast-asia'],
+      era: ['2010s-present'],
+      theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'social-consciousness']
+    },
     blurb: 'Chocolatier Daniel Corpuz began baking after watching Cupcake Wars on television. At his Chinatown shop, he talks about working in New York\'s restaurant kitchens, competing on Netflix\'s School of Chocolate, and bringing Filipino flavors to his handmade chocolates.',
     description: `This episode of Asians in Art dips into the delectable world of chocolate. Born and raised on Staten Island in New York City, pastry chef and chocolatier, Daniel Corpuz, got hooked on baking in middle school after seeing Cupcake Wars on television. Armed with a degree from the prestigious Culinary Institute of America, Corpuz went on to dazzle in pastry kitchens at two Michelin-starred restaurant The Modern, The Clocktower, and One White Street. But when the pandemic hit, Corpuz shifted gears to focus on chocolate. From his own kitchen, he started posting his exquisite handcrafted bon bons, bursting with Filipino and Asian flavors, on social media. Netflix took notice and made him, at just 22, the youngest Asian American contestant on their nail biting reality competition series “School of Chocolate”. Corpuz, who is now the Creative Director of the Chocolate Lab at the Culinary Institute of America, invited us to his namesake shop in New York’s Chinatown. We got to witness the expertise behind his artistic confections as well as understand his deep commitment to sustainability through ethical sourcing of cacao, especially from Southeast Asia.`,
     links: [
@@ -408,6 +518,12 @@ The versatile actor spoke to Asians in Art about how she rediscovered her joy of
     date: '2026-07-31',
     mins: 38,
     tags: ['screen'],
+    taxonomy: {
+      discipline: ['screen'],
+      geography: ['china'],
+      era: ['2010s-present'],
+      theme: ['creative-process', 'social-consciousness', 'craft-mastery', 'migration-memory']
+    },
     blurb: 'What does dating look like in a country with millions more men than women? Filmmaker Violet Du Feng follows three rural bachelors through a matchmaking camp in The Dating Game. She also discusses Hidden Letters and the ancient and secret women\'s script Nüshu.',
     description: `Shanghai native Violet Du Feng is known for creating multifaceted, intimate films that explore China's deeply complex social issues. A 2025 Guggenheim Fellow and Adjunct Professor at Columbia University, her credits include Harbor from the Holocaust and Please Remember Me, which led to China’s first documentary impact campaign and government policy improvements for senior dementia care.
 
@@ -450,6 +566,12 @@ In this episode of Asians in Art, we discuss her latest film, The Dating Game. T
     date: '2026-07-10',
     mins: 36,
     tags: ['screen'],
+    taxonomy: {
+      discipline: ['screen'],
+      geography: ['south-asia'],
+      era: ['2010s-present'],
+      theme: ['creative-process', 'craft-mastery']
+    },
     blurb: 'After more than 50 films, Indian actor Tannishtha Chatterjee has moved behind the camera. She discusses her second feature as director, Full Plate, her love of acting, and what kept her grounded during treatment for stage-four cancer.',
     description: `We caught up with one of India's most acclaimed independent film actors and directors, Tannishtha Chatterjee, following the New York premiere of her latest film, Full Plate — her second feature as director, starring Kirti Kulhari, Sharib Hashmi, Indraneil Sengupta, and Monica Dogra.
 
@@ -482,6 +604,12 @@ In this interview, we talk about Full Plate, her love of acting, her move into d
     date: '2026-06-26',
     mins: 46,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music'],
+      geography: ['south-asia', 'uk', 'east-africa'],
+      era: ['2010s-present'],
+      theme: ['creative-process', 'craft-mastery']
+    },
     blurb: 'Radhika Vekaria draws on Sanskrit hymns and Vedic traditions to make contemporary music. The Grammy-nominated vocalist discusses the role of devotion in her work, why she sees music as medicine, and her album Warriors of Light.',
     description: `In this deeply personal conversation on the Asians in Art Podcast, we sit down with Radhika Vekaria — Grammy-nominated British Indian–East African vocalist, composer, sensory artist and speaker whose work explores the transformative power of sound.
 
@@ -513,6 +641,12 @@ In this episode we cover:
     date: '2026-06-19',
     mins: 35,
     tags: ['stage'],
+    taxonomy: {
+      discipline: ['stage'],
+      geography: ['southeast-asia', 'united-states'],
+      era: ['1990s-2000s', '2010s-present'],
+      theme: ['identity-diaspora', 'creative-process', 'migration-memory', 'mentorship-lineage']
+    },
     blurb: 'Born in Saigon, maura nguyễn donohue has spent more than three decades making and teaching contemporary dance in New York. She discusses returning to Asia as an artist, her Vietnamese-Irish American identity, and where she thinks American dance is heading.',
     description: `The Village Voice has called her work "enormously powerful, alternately voluptuous and frenetic." maura nguyễn donohue has spent over 30 years as one of New York City's most distinctive voices in avant-garde dance performance — as a choreographer, curator, producer, and advocate for the art form. She is now Chair of Dance at Hunter College, one of the city's leading public colleges.
 
@@ -536,6 +670,12 @@ In this conversation, we get into her beginnings, what it meant to find her voic
     date: '2026-05-29',
     mins: 49,
     tags: ['screen', 'music'],
+    taxonomy: {
+      discipline: ['screen', 'music'],
+      geography: ['united-states', 'hong-kong', 'japan'],
+      era: ['2010s-present', 'cross-generational'],
+      theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'mentorship-lineage']
+    },
     blurb: 'Perry Yung opens the conversation by playing the shakuhachi. The Oakland-born actor reflects on Bruce Lee\'s influence, working with Steven Soderbergh on The Knick, and a memorable moment on the set of Netflix\'s 3 Body Problem.',
     description: `In this episode we sit down with actor, musician, and activist Perry Yung.
 Perry opens with his own composition, "Offering" on the shakuhachi. We trace his Oakland upbringing, where Bruce Lee was a beacon of hope for an entire generation, to landing a role in Warriors, the HBO series based on a script Lee wrote decades before.
@@ -562,6 +702,12 @@ Plus, we cover his upcoming projects — Lucky Lu, East of Eden, and Avatar: The
     date: '2026-05-15',
     mins: 39,
     tags: ['stage'],
+    taxonomy: {
+      discipline: ['stage'],
+      geography: ['japan', 'united-states'],
+      era: ['2010s-present'],
+      theme: ['identity-diaspora', 'migration-memory', 'creative-process', 'social-consciousness']
+    },
     blurb: 'Aya Ogawa\'s Obie-winning play The Nosebleed grew out of a personal story about family and grief. The Tokyo-born playwright discusses bringing the work to Japan, the chaos of motherhood, and what it means to translate theater between Japanese and English.',
     description: `Multi-award winning playwright, director, and translator, Aya Ogawa knows what it's like to live in many worlds and in between.
 
@@ -590,6 +736,12 @@ Recipient of the 2025 Doris Duke Artist Award, the 2023 Helen Merrill Award for 
     date: '2026-05-01',
     mins: 30,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music'],
+      geography: ['taiwan', 'united-states'],
+      era: ['2010s-present'],
+      theme: ['creative-process', 'craft-mastery', 'social-consciousness', 'migration-memory']
+    },
     blurb: 'Taiwanese drummer Wen-Ting Wu performs with New York jazz musicians and has toured internationally with indie-pop band Sunset Rollercoaster. She talks about finding her place in jazz, working in a male-dominated profession, and the spiritual importance of drumming in her life.',
     description: `Wen-Ting Wu is a drummer, composer, and educator from Taiwan, now at the heart of New York City's jazz scene. From the moment she felt the swing, she followed it — across genres, across oceans, and deep into the spiritual heart of the drum. She has performed at some of New York City's most iconic venues — including Jazz at Lincoln Center's Dizzy's Club, Smalls, Smoke, and at large festivals across the US and Taiwan. She is a regular member of Frank Lacy's Septet & Classical Jazz Ensemble, and the AAPI Jazz Collective and has shared the stage with notable artists such as Ed Cherry, Mimi Jones, Charenee Wade, Helen Sung, and Lonnie Plaxico. Wu’s diverse musical career also includes international tours with the indie-pop band Sunset Rollercoaster.
 
@@ -634,6 +786,12 @@ Wen-Ting is part of a new generation of female jazz drummers stepping into the l
     date: '2026-04-17',
     mins: 28,
     tags: ['stage'],
+    taxonomy: {
+      discipline: ['stage'],
+      geography: ['southeast-asia', 'united-states'],
+      era: ['2010s-present'],
+      theme: ['identity-diaspora', 'social-consciousness', 'mentorship-lineage']
+    },
     blurb: 'Ariel Estrada grew up Filipino American in rural Alaska, then spent twenty years in a martial arts cult. He discusses finding his way into New York theater, confronting industry barriers, and founding Leviathan Lab to support Asian and Asian American performers.',
     description: `Growing up Filipino American in rural Alaska, Ariel Estrada learned early that he existed at the edges. Raised in a strict Asian household, he carried those pressures with him when he set his sights on New York's acting scene, only to find new walls waiting: class barriers, industry gatekeeping. Searching for empowerment, he spent twenty years inside a brutal martial arts cult before finding his way out — and his way forward.
 
@@ -658,6 +816,12 @@ Today, Ariel is an actor, theater maker, producer, and the founder of Leviathan 
     date: '2026-04-03',
     mins: 37,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music', 'visual'],
+      geography: ['south-asia', 'united-states'],
+      era: ['2010s-present'],
+      theme: ['creative-process', 'craft-mastery', 'mentorship-lineage']
+    },
     blurb: 'Sri Lankan soprano Tharanga Goonetilleke talks about the teachers who shaped her and a career that has taken her from opera stages to classrooms and TED Talks. She also asks a larger question: what is artistic expression for?',
     description: `Tharanga Goonetilleke is one of opera's most distinctive voices — and one of its most thoughtful minds. We talk to her about her origins, the teachers who changed everything, taking her gift and passion to global audiences on stage, in TED talks and in classrooms, and a question that sits at the heart of art: what is the point of artistic expression?`,
     links: [
@@ -681,6 +845,12 @@ Today, Ariel is an actor, theater maker, producer, and the founder of Leviathan 
     date: '2026-03-20',
     mins: 35,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music'],
+      geography: ['taiwan', 'united-states', 'japan'],
+      era: ['2010s-present'],
+      theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'mentorship-lineage']
+    },
     blurb: 'Trombonist Peter Lin grew up with classical music and Christian rock at home, but found his way to jazz. He talks about his Taiwanese heritage, his love of anime and video-game music, and how those influences enter his work.',
     description: `Peter Lin is a Taiwanese-American trombonist, producer, and educator based in New Jersey & New York City. He was born in Baton Rouge, Louisiana and raised in northern New Jersey. His parents love classical and Christian rock music. So how did he find his way into jazz?
 
@@ -706,6 +876,12 @@ In this episode of Asians in Art, we unpack Peter's story – from school band t
     date: '2026-03-06',
     mins: 41,
     tags: ['stage', 'screen'],
+    taxonomy: {
+      discipline: ['stage', 'screen'],
+      geography: ['united-states', 'southeast-asia'],
+      era: ['2010s-present'],
+      theme: ['identity-diaspora', 'social-consciousness', 'craft-mastery']
+    },
     blurb: 'From Shakespeare to more than 100 audiobooks, David Lee Huynh has built a career across stage and voice performance. The Louisiana-born actor discusses the challenges of working as an Asian American and narrating DC\'s All-Star Superman.',
     description: `David started his journey into acting in Lafayette, Louisiana. How did he make his way onto the New York stage and go on to become an award winning audiobook narrator, with over 100 book titles under his belt?
 
@@ -746,6 +922,12 @@ In this episode of Asians in Art, we speak to David about the challenges he face
     date: '2026-02-20',
     mins: 34,
     tags: ['stage'],
+    taxonomy: {
+      discipline: ['stage'],
+      geography: ['united-states', 'china', 'southeast-asia'],
+      era: ['1970s-1980s', '1990s-2000s'],
+      theme: ['creative-process', 'migration-memory', 'social-consciousness', 'mentorship-lineage']
+    },
     blurb: 'A Cambodian psychedelic-rock record, a basketball game in 1989 Beijing, and life after the Soviet Union: playwright Lauren Yee finds stories in unusual corners of history. She discusses her plays and the importance of finding a community as a writer.',
     description: `It's said that history is written in stone, but playwright Lauren Yee finds it in the ordinary, whether in the groove of a Cambodian psych-rock record, at a basketball game in Beijing 1989 or in post-Soviet Union in the 1990s.
 
@@ -777,6 +959,12 @@ Inside the Episode:
     date: '2026-01-30',
     mins: 64,
     tags: ['screen', 'stage'],
+    taxonomy: {
+      discipline: ['screen', 'stage'],
+      geography: ['united-states'],
+      era: ['2010s-present'],
+      theme: ['identity-diaspora', 'social-consciousness', 'craft-mastery']
+    },
     blurb: 'Actors Jo Mei and Kenneth Lee know the realities of making a living on stage and screen. They discuss their craft, the barriers Asian American performers still face, and what has—and hasn\'t—changed in the industry.',
     description: `In this episode, actors Jo Mei and Kenneth Lee discuss a life devoted to acting, the essence of acting and the drive for greater representation of Asian Americans in movies, television, and theater productions.
 
@@ -802,6 +990,12 @@ Jo Mei is an OBIE Award-winning actress currently appearing in Compagnia de’ C
     date: '2026-01-16',
     mins: 54,
     tags: ['visual'],
+    taxonomy: {
+      discipline: ['visual'],
+      geography: ['southeast-asia', 'hong-kong', 'united-states'],
+      era: ['2010s-present'],
+      theme: ['identity-diaspora', 'migration-memory', 'social-consciousness', 'craft-mastery']
+    },
     blurb: 'At 19, Xyza Cruz Bacani left the Philippines to work as a nanny in Hong Kong. A camera changed her path. We meet her at The Diaspora is Home in New York to discuss photography, migrant labor and belonging.',
     description: `For this episode of Asians in Art, we spoke with interdisciplinary artist Xyza Cruz Bacani at her most recent installation, The Diaspora is Home, at Flux IV in New York.
 
@@ -827,6 +1021,12 @@ She is known for her black-and-white photographs of Hong Kong and documentary pr
     date: '2025-12-19',
     mins: 27,
     tags: ['food'],
+    taxonomy: {
+      discipline: ['literature', 'food'],
+      geography: ['japan', 'united-states'],
+      era: ['2010s-present', 'cross-generational'],
+      theme: ['identity-diaspora', 'migration-memory', 'social-consciousness', 'craft-mastery']
+    },
     blurb: 'Why are women at the forefront of efforts to change the way food is grown and sold? James Beard Award-winning writer Nancy Matsumoto discusses her book Reaping What She Sows, Japanese American family history and her long-standing fascination with food.',
     description: `Nancy Matsumoto is an award-winning author who writes about agroecology, food sovereignty, the vibrant world of food and drink, and Japanese American culture and history.
 
@@ -854,6 +1054,12 @@ We talk with Nancy about her latest book, her craft, and how food has been front
     date: '2025-11-28',
     mins: 31,
     tags: ['music'],
+    taxonomy: {
+      discipline: ['music'],
+      geography: ['japan', 'united-states'],
+      era: ['1990s-2000s', 'cross-generational'],
+      theme: ['creative-process', 'craft-mastery', 'mentorship-lineage']
+    },
     blurb: 'Mariko Anraku has played harp with the Metropolitan Opera Orchestra since 1995. She reflects on the teachers who shaped her musical life and the collaborations that have taken her beyond the standard classical repertoire, including Kevin Lau\'s ballet score for Kimiko\'s Pearl.',
     description: `Japanese harpist Mariko Anraku and Juno award winner has been hailed as “a masterful artist of intelligence and wit” (New York Times) and “a manifestation of grace and elegance” (Jerusalem Post). Since 1995, she has been the Associate Principal Harpist of the world renowned Metropolitan Opera Orchestra in New York.
 
@@ -881,6 +1087,12 @@ She recently sat down with Asians in Art for a heartfelt conversation about her 
     date: '2025-10-25',
     mins: 26,
     tags: ['screen'],
+    taxonomy: {
+      discipline: ['screen'],
+      geography: ['hong-kong', 'uk', 'china'],
+      era: ['1970s-present', 'cross-generational'],
+      theme: ['identity-diaspora', 'creative-process', 'craft-mastery', 'migration-memory']
+    },
     blurb: 'Asians in Art kicks off with British-Chinese film director Po Chih Leong, a pioneer who charted his own filmmaking path and whose films helped reshape Hong Kong\'s cinematic landscape. Karuna, Szewah and Po Chih discuss his films, the diaspora experience and his biggest creative influence.',
     description: `Asians in Art kicks off with British-Chinese film director Po Chih Leong, a pioneer who has charted his own distinct film making path, and whose films helped reshape Hong Kong’s cinematic landscape.
 Throughout his career, Leong has used drama and comedy to explore the cultural tensions between East and West and the resilience of humanity amid violence and chaos.
